@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Masterclass & Planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f0;--card:#fff;--ink:#1b2340;--mut:#5b6480;--line:#d6dbe3;--gold:#e0a21b;--teal:#1d7a6c;--navy:#1b2340;--on-navy:#f2f4fa}
+@media(prefers-color-scheme:dark){:root{--bg:#10162b;--card:#192040;--ink:#eef1fa;--mut:#a3accb;--line:#2c365c;--gold:#f0b73a;--teal:#4cc2ae;--navy:#0b1024}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5rem}
+header{background:var(--navy);color:var(--on-navy);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header b{font-family:Fraunces,Georgia,serif;font-size:1.15rem}
+nav{display:flex;gap:6px}
+nav button{background:transparent;color:var(--on-navy);border:1px solid #ffffff44;border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--gold);color:#1b2340;border-color:var(--gold);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1050px;margin:0 auto;padding:22px 16px 60px}
+.hide{display:none}
+.deck{background:var(--navy);color:var(--on-navy);border-radius:18px;min-height:470px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.deck h2{font-size:clamp(1.7rem,4vw,2.7rem)}
+.deck p{max-width:60ch;color:#cfd6ea;margin:.2rem 0}
+.deck .k{color:var(--gold);font-weight:700}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px}
+.tile{background:#ffffff12;border:1px solid #ffffff26;border-radius:12px;padding:14px}
+.tile h3{font-size:1.1rem;color:#fff}
+.tile small{color:var(--gold);font-weight:700}
+.tile ul{margin:.4rem 0 0;padding-left:1.1rem;color:#cfd6ea}
+.deck img{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-top:12px;background:#2c365c}
+.deck table{border-collapse:collapse;width:100%;margin-top:10px}
+.deck td,.deck th{padding:10px;border-bottom:1px solid #ffffff2e;text-align:left}
+.bar{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:.8rem}
+.dots button[aria-current=true]{background:var(--gold);color:#1b2340;border-color:var(--gold);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.88rem;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.big{font-family:Fraunces,Georgia,serif;font-size:2.4rem;font-weight:800}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.share{display:flex;justify-content:space-between;font-size:.92rem}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:3px 0 10px}
+.meter i{display:block;height:100%;background:var(--teal)}
+.stat{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0}
+.stat div span{display:block;color:var(--mut);font-size:.85rem}
+.stat div b{font-size:1.3rem}
+.over{color:#d9482b}
+.note{border-left:4px solid var(--gold);padding:8px 14px;color:var(--mut);margin:14px 0 0}
+.tw{overflow-x:auto}
+table.l{width:100%;border-collapse:collapse}
+table.l th,table.l td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;color:#d9482b;cursor:pointer;font:inherit}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.day small{color:var(--mut)}
+.day ul,.chk ul{list-style:none;padding:0;margin:8px 0}
+.day li,.chk li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0}
+.day li span{flex:1}
+.add{display:flex;gap:6px;margin-top:6px}
+.add .btn{padding:7px 12px}
+.chk li label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1rem;margin:0;flex:1}
+.chk li input{width:auto}
+.chk .done{text-decoration:line-through;color:var(--mut)}
+@media(max-width:600px){.deck{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <b>Travel Masterclass &amp; Planner</b>
+  <nav aria-label="Sections">
+    <button id="t1" aria-pressed="true">Strategy deck</button>
+    <button id="t2" aria-pressed="false">Trip planner</button>
+  </nav>
+</header>
+<main>
+<section id="deckView">
+  <div class="deck" id="slide" aria-live="polite"></div>
+  <div class="ctrl">
+    <button class="btn alt" id="prev">Previous</button>
+    <button class="btn" id="next">Next</button>
+    <span id="count"></span>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section id="planView" class="hide">
+  <div class="card">
+    <h2>Trip parameters</h2>
+    <div class="grid">
+      <div><label for="region">Destination region</label>
+        <select id="region">
+          <option value="160">Golden Triangle + Kerala</option>
+          <option value="150">Rajasthan circuit</option>
+          <option value="130">Kerala &amp; South India</option>
+          <option value="140">Himalayan north</option>
+        </select></div>
+      <div><label for="days">Duration (days)</label><input id="days" type="number" min="1" max="30" value="10"></div>
+      <div><label for="trav">Travelers</label><input id="trav" type="number" min="1" max="20" value="2"></div>
+      <div><label for="tier">Comfort tier</label>
+        <select id="tier"><option value="0.6">Budget</option><option value="1">Comfort</option><option value="2">Luxury</option></select></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h3>Estimated total investment</h3>
+      <div class="big" id="total">$0</div>
+      <p>Estimated per day per person: <b id="perDay">$0</b></p>
+      <div id="shares"></div>
+      <p class="note">Estimates are benchmarked against mid-to-high season travel metrics. Booking express rail seats and domestic flights 60 days ahead can cut transit costs by up to 32%.</p>
+    </div>
+    <div class="card">
+      <h3>Budget tracker</h3>
+      <div class="stat">
+        <div><span>Budget target</span><b id="bt">$0</b></div>
+        <div><span>Logged spend</span><b id="bs">$0</b></div>
+        <div><span>Remaining</span><b id="br">$0</b></div>
+      </div>
+      <h3 style="margin-top:14px">Log a new expense</h3>
+      <div class="grid">
+        <div><label for="et">Expense title</label><input id="et" placeholder="e.g. Taj Mahal tickets"></div>
+        <div><label for="ea">Amount ($)</label><input id="ea" type="number" min="0" step="0.01"></div>
+        <div><label for="ec">Category</label>
+          <select id="ec"><option>Accommodation</option><option>Transit &amp; Flights</option><option>Food &amp; Dining</option><option>Activities &amp; Reserves</option></select></div>
+      </div>
+      <div class="ctrl"><button class="btn" id="addExp">Add expense</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Expense ledger</h3>
+    <div class="tw"><table class="l"><thead><tr><th>Title</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody id="ledger"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Day-by-day master plan</h2>
+    <p style="color:var(--mut)">Add or remove activities for each day.</p>
+    <div class="days" id="daysBox"></div>
+  </div>
+
+  <div class="card chk">
+    <h2>Travel readiness checklist</h2>
+    <p><b id="packed">0 / 0 packed</b></p>
+    <div class="meter"><i id="pbar" style="width:0"></i></div>
+    <div class="split" id="chkBox"></div>
+  </div>
+</section>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+var imgFix='onerror="this.style.display=\'none\'"';
+
+var S=[
+'<p class="k">The definitive route</p><h2>India Travel Strategy &amp; Executive Itinerary</h2><p>Optimized movement across Delhi, Agra, Jaipur and Kerala with high-value logistics and curated cultural highlights.</p><div class="row"><div class="tile"><small>Target circuit</small><h3>Golden Triangle + Kerala</h3></div><div class="tile"><small>Best season</small><h3>October to March</h3></div><div class="tile"><small>Travel tempo</small><h3>Balanced &amp; efficient</h3></div></div>',
+'<p class="k">Executive blueprint</p><h2>Strategic 10-day framework</h2><div class="row"><div class="tile"><h3>10 days</h3><p>Optimized north-south route</p></div><div class="tile"><h3>4 hubs</h3><p>Delhi, Agra, Jaipur and Kerala</p></div></div><div class="row"><div class="tile"><h3>North-south split</h3><p>Spend the first 6 days on Mughal and Rajput heritage, then move to Southern eco-wellness.</p></div><div class="tile"><h3>Time-efficient logistics</h3><p>Express trains in the north, plus a domestic flight, to save travel time.</p></div></div>',
+'<p class="k">Itinerary flow</p><h2>Phase breakdown</h2><div class="row"><div class="tile"><small>Days 1–2</small><h3>Delhi gateway</h3><p>Historic contrast and food.</p><ul><li>Humayun’s Tomb</li><li>Stay: Lutyens district</li></ul></div><div class="tile"><small>Days 3–4</small><h3>Agra architecture</h3><p>Mughal monuments and marble craft.</p><ul><li>Sunrise at the Taj Mahal</li><li>Gatimaan Express</li></ul></div><div class="tile"><small>Days 5–7</small><h3>Jaipur heritage</h3><p>Royal palaces and busy bazaars.</p><ul><li>Amer Hill Fort</li><li>Hawa Mahal</li></ul></div><div class="tile"><small>Days 8–10</small><h3>Kerala waters</h3><p>Calm tropics and houseboats.</p><ul><li>Private houseboat</li><li>Flight: JAI to COK</li></ul></div></div>',
+'<p class="k">Crown jewel</p><h2>Agra: Taj Mahal sunrise strategy</h2><p>Going at dawn avoids the heavy daytime crowds and shows the white marble in the best morning light.</p><img src="https://www.travelwithcg.com/wp-content/uploads/2022/01/Taj-Mahal-at-sunrise.jpg" alt="Taj Mahal at sunrise" '+imgFix+'>',
+'<p class="k">Royal Rajasthan</p><h2>Jaipur architecture &amp; bazaars</h2><p>Explore hill fortresses, mirror palaces and traditional textile workshops.</p><img src="https://beautifuljaipur.com/wp-content/uploads/2026/09/Amer-Fort-Jaipur-main-exterior.jpg" alt="Amer Fort, Jaipur" '+imgFix+'>',
+'<p class="k">Southern sanctuary</p><h2>Kerala backwater cruise</h2><p>Wind down on calm, palm-lined canals aboard a private traditional houseboat.</p><img src="https://www.thehosteller.com/_next/image/?url=https%3A%2F%2Fstatic.thehosteller.com%2Fhostel%2Fimages%2Fkerala.jpg%2Fkerala-1724266265021.jpg&amp;w=2048&amp;q=75" alt="Kerala backwaters" '+imgFix+'>',
+'<p class="k">Transit blueprint</p><h2>Intercity transport</h2><table><thead><tr><th>Route leg</th><th>Best mode</th><th>Duration</th></tr></thead><tbody><tr><td>Delhi → Agra</td><td>Gatimaan Express train</td><td>1h 40m</td></tr><tr><td>Agra → Jaipur</td><td>Private vehicle</td><td>4h 30m</td></tr><tr><td>Jaipur → Kochi</td><td>Flight</td><td>3h 15m</td></tr></tbody></table>',
+'<p class="k">Financial planning</p><h2>Budget allocation model</h2><p>Accommodation (40%)</p><div class="bar"><i style="width:40%"></i></div><p>Transit &amp; flights (30%)</p><div class="bar"><i style="width:30%"></i></div><p>Food &amp; dining (18%)</p><div class="bar"><i style="width:18%"></i></div><p>Activities &amp; reserves (12%)</p><div class="bar"><i style="width:12%"></i></div>',
+'<p class="k">Essential readiness</p><h2>Cultural etiquette &amp; practical prep</h2><div class="row"><div class="tile"><h3>Temple dress code</h3><p>Cover shoulders and knees. Slip-on shoes are easiest.</p></div><div class="tile"><h3>Health &amp; water</h3><p>Drink bottled water only.</p></div></div>',
+'<p class="k">Ready for execution</p><h2>Your journey awaits</h2><p>With planned logistics and steady pacing, you can see India’s finest heritage in 10 smooth days.</p><div class="ctrl"><button class="btn" onclick="tab(2)">Open the trip planner</button></div>'
+];
+var cur=0;
+function showSlide(i){cur=Math.max(0,Math.min(S.length-1,i));$('slide').innerHTML=S[cur];$('count').textContent='Slide '+(cur+1)+' of '+S.length;$('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+ var d=$('dots').children;for(var j=0;j<d.length;j++){d[j].setAttribute('aria-current',j===cur)}}
+S.forEach(function(_,i){var b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Go to slide '+(i+1));b.onclick=function(){showSlide(i)};$('dots').appendChild(b)});
+$('prev').onclick=function(){showSlide(cur-1)};$('next').onclick=function(){showSlide(cur+1)};
+document.addEventListener('keydown',function(e){if($('deckView').classList.contains('hide')||/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')showSlide(cur+1);if(e.key==='ArrowLeft')showSlide(cur-1)});
+function tab(n){$('deckView').classList.toggle('hide',n!==1);$('planView').classList.toggle('hide',n!==2);$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);window.scrollTo(0,0)}
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+
+var CATS=['Accommodation','Transit & Flights','Food & Dining','Activities & Reserves'],SH=[.4,.3,.18,.12];
+var hubs=['Delhi','Delhi','Agra','Agra','Jaipur','Jaipur','Jaipur','Kerala','Kerala','Kerala'];
+var st=store('tp_state')||{region:'160',days:10,trav:2,tier:'1',exp:[],plan:{},chk:null};
+if(!st.chk){st.chk={Documents:[['Passport and visa',0],['Travel insurance copy',0],['Train and flight tickets',0]],Gear:[['Light cotton clothes',0],['Slip-on shoes',0],['Scarf for temples',0],['Power adapter',0]],Health:[['Personal medicines',0],['Sunscreen and repellent',0],['Water purification tablets',0]]}}
+function save(){store('tp_state',st)}
+
+function calc(){
+ var rate=+st.region,days=Math.max(1,+st.days||1),tr=Math.max(1,+st.trav||1),tier=+st.tier;
+ var pd=rate*tier,total=pd*days*tr;
+ $('total').textContent=money(total);$('perDay').textContent=money(pd);
+ $('shares').innerHTML=CATS.map(function(c,i){return '<div class="share"><span>'+esc(c)+' ('+Math.round(SH[i]*100)+'%)</span><b>'+money(total*SH[i])+'</b></div><div class="meter"><i style="width:'+SH[i]*100+'%"></i></div>'}).join('');
+ var spent=st.exp.reduce(function(a,e){return a+e.amt},0),rem=total-spent;
+ $('bt').textContent=money(total);$('bs').textContent=money(spent);$('br').textContent=money(rem);$('br').className=rem<0?'over':'';
+ $('ledger').innerHTML=st.exp.length?st.exp.map(function(e,i){return '<tr><td>'+esc(e.t)+'</td><td>'+esc(e.c)+'</td><td>'+money(e.amt)+'</td><td><button class="x" onclick="delExp('+i+')">Delete</button></td></tr>'}).join(''):'<tr><td colspan="4" style="color:var(--mut)">No expenses yet. Add your first one above.</td></tr>';
+}
+function delExp(i){st.exp.splice(i,1);save();calc()}
+$('addExp').onclick=function(){var t=$('et').value.trim(),a=parseFloat($('ea').value);if(!t||!(a>=0)){alert('Enter a title and an amount.');return}st.exp.push({t:t,c:$('ec').value,amt:a});$('et').value='';$('ea').value='';save();calc()};
+['region','days','trav','tier'].forEach(function(k){var el=$(k);el.value=st[k];el.addEventListener('input',function(){st[k]=el.value;save();calc();days()})});
+
+function days(){
+ var n=Math.max(1,Math.min(30,+st.days||1)),h='';
+ for(var d=1;d<=n;d++){
+  var items=st.plan[d]||[];
+  h+='<div class="day card" style="margin:0"><h3>Day '+d+'</h3><small>'+(hubs[d-1]||'Travel day')+'</small><ul>'+items.map(function(x,i){return '<li><span>'+esc(x)+'</span><button class="x" aria-label="Remove activity" onclick="delAct('+d+','+i+')">✕</button></li>'}).join('')+'</ul><div class="add"><input id="a'+d+'" placeholder="Add activity" onkeydown="if(event.key===\'Enter\')addAct('+d+')"><button class="btn" onclick="addAct('+d+')">Add</button></div></div>';
+ }
+ $('daysBox').innerHTML=h;
+}
+function addAct(d){var v=$('a'+d).value.trim();if(!v)return;(st.plan[d]=st.plan[d]||[]).push(v);save();days();$('a'+d).focus()}
+function delAct(d,i){st.plan[d].splice(i,1);save();days()}
+
+function chk(){
+ var tot=0,done=0,h='';
+ Object.keys(st.chk).forEach(function(c){
+  h+='<div><h3>'+esc(c)+'</h3><ul>'+st.chk[c].map(function(it,i){tot++;if(it[1])done++;return '<li><label class="'+(it[1]?'done':'')+'"><input type="checkbox" '+(it[1]?'checked':'')+' onchange="tog(\''+c+'\','+i+')"> '+esc(it[0])+'</label><button class="x" aria-label="Remove item" onclick="rm(\''+c+'\','+i+')">✕</button></li>'}).join('')+'</ul><div class="add"><input id="c_'+c+'" placeholder="Add item" onkeydown="if(event.key===\'Enter\')ad(\''+c+'\')"><button class="btn" onclick="ad(\''+c+'\')">Add</button></div></div>';
+ });
+ $('chkBox').innerHTML=h;$('packed').textContent=done+' / '+tot+' packed';$('pbar').style.width=(tot?done/tot*100:0)+'%';
+}
+function tog(c,i){st.chk[c][i][1]=st.chk[c][i][1]?0:1;save();chk()}
+function rm(c,i){st.chk[c].splice(i,1);save();chk()}
+function ad(c){var v=$('c_'+c).value.trim();if(!v)return;st.chk[c].push([v,0]);save();chk()}
+
+calc();days();chk();showSlide(0);
+</script>
+</body>
+</html>
